@@ -104,9 +104,9 @@ public class Humidifier implements SmartDevice{
             return "OFF";
         }
         if(timer == DEFAULT_TIME) {
-            return String.format("습도: %d % / 세기: %d / 남은 물 양: %.1f", targetHumidity, intensity, waterLevel);
+            return String.format("습도: %d %% / 세기: %d / 남은 물 양: %.1f", targetHumidity, intensity, waterLevel);
         }
-        return String.format("습도: %d 도 / 세기: %d / 남은 물 양: %.1f / %d 분 뒤 종료",  targetHumidity, intensity, waterLevel, timer);
+        return String.format("습도: %d %% / 세기: %d / 남은 물 양: %.1f / %d 분 뒤 종료",  targetHumidity, intensity, waterLevel, timer);
     }
 
     // Device 상속
