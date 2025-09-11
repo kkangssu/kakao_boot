@@ -56,7 +56,8 @@ public class HumidifierController {
                 System.out.println("3. 세기 설정");
                 System.out.println("4. 타이머 설정");
                 System.out.println("5. 가습기 물 채우기");
-                System.out.println("6. 뒤로가기");
+                System.out.println("6. 가습기 연결 해제");
+                System.out.println("7. 뒤로가기");
                 System.out.print("선택: ");
 
                 int choice = scanner.nextInt();
@@ -79,11 +80,30 @@ public class HumidifierController {
                         System.out.println("가습기 물을 채웠습니다.");
                         break;
                     case 6:
+                        humidifier.disconnect();
+                        return;
+                    case 7:
                         return;
                     default:
                         System.out.println("다시 선택해 주세요.");
                 }
             }
+        }
+    }
+
+    public void handleConnect(){
+        System.out.println("가습기를 연결하시겠습니까?");
+        System.out.println("1. 연결하기");
+        System.out.println("2. 뒤로가기");
+        System.out.print("선택: ");
+
+        int choice = scanner.nextInt();
+        if(choice == 1){
+            humidifier.connect();
+            handleHumidifier();
+        }
+        else if(choice != 2){
+            System.out.println("다시 선택해 주세요.");
         }
     }
 

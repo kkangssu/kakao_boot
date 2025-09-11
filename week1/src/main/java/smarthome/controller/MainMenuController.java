@@ -34,10 +34,20 @@ public class MainMenuController {
 
             switch (choice){
                 case 1:
-                    airconditionerController.handleAirconditioner();
+                    if(airconditioner.isConnected()){
+                        airconditionerController.handleAirconditioner();
+                    }
+                    else{
+                        airconditionerController.handleConnect();
+                    }
                     break;
                 case 2:
-                    humidifierController.handleHumidifier();
+                    if(humidifier.isConnected()){
+                        humidifierController.handleHumidifier();
+                    }
+                    else{
+                        humidifierController.handleConnect();
+                    }
                     break;
                 case 3:
                     break;

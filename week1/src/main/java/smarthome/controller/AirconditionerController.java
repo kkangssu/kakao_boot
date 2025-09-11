@@ -4,6 +4,9 @@ import smarthome.model.Airconditioner;
 
 import java.util.Scanner;
 
+/*
+메인 메뉴에서 에어컨 설정을 선택한 경우 시작되는 에어컨 설정 컨트롤러 클래스
+ */
 public class AirconditionerController {
 
     private Airconditioner airconditioner;
@@ -45,7 +48,8 @@ public class AirconditionerController {
                 System.out.println("2. 온도 설정");
                 System.out.println("3. 바람 세기 설정");
                 System.out.println("4. 타이머 설정");
-                System.out.println("5. 뒤로가기");
+                System.out.println("5. 에어컨 연결 해제");
+                System.out.println("6. 뒤로가기");
                 System.out.print("선택: ");
 
                 int choice = scanner.nextInt();
@@ -64,11 +68,30 @@ public class AirconditionerController {
                         handleTimer();
                         break;
                     case 5:
+                        airconditioner.disconnect();
+                        return;
+                    case 6:
                         return;
                     default:
                         System.out.println("다시 선택해 주세요.");
                 }
             }
+        }
+    }
+
+    public void handleConnect(){
+        System.out.println("에어컨을 연결하시겠습니까?");
+        System.out.println("1. 연결하기");
+        System.out.println("2. 뒤로가기");
+        System.out.print("선택: ");
+
+        int choice = scanner.nextInt();
+        if(choice == 1){
+            airconditioner.connect();
+            handleAirconditioner();
+        }
+        else if(choice != 2){
+            System.out.println("다시 선택해 주세요.");
         }
     }
 
