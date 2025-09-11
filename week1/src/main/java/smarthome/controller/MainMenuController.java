@@ -26,7 +26,10 @@ public class MainMenuController {
     }
 
     public void run(){
-        while(true){
+
+        boolean running = true;
+
+        while(running){
             displayStatus();
             displayMainMenu();
 
@@ -50,6 +53,7 @@ public class MainMenuController {
                     }
                     break;
                 case 3:
+                    running = false;
                     break;
                 default:
                     System.out.println("다시 선택해주세요.");
