@@ -75,6 +75,17 @@ public class Airconditioner implements SmartDevice{
         }
     }
 
+    @Override
+    public String getStatus(){
+        if(!isOn) {
+            return "OFF";
+        }
+        if(timer == DEFAULT_TIME) {
+            return String.format("온도: %d 도 / 바람세기: %d", targetTemperature, intensity);
+        }
+        return String.format("온도: %d 도 / 바람세기: %d / %d 분 뒤 종료",  targetTemperature, intensity, timer);
+    }
+
     // Device 상속
     @Override
     public void turnOn() {
@@ -93,14 +104,5 @@ public class Airconditioner implements SmartDevice{
         }
     }
 
-    public String getAirconditionerStatus(){
-        if(!isOn) {
-            return "OFF";
-        }
-        if(timer == DEFAULT_TIME) {
-            return String.format("온도: %d 도 / 바람세기: %d", targetTemperature, intensity);
-        }
 
-        return String.format("온도: %d 도 / 바람세기: %d / %d 분 뒤 종료",  targetTemperature, intensity, timer);
-    }
 }
