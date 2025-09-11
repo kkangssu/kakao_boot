@@ -28,6 +28,6 @@ public class Home {
     }
 
     public String getHomeStatus(){
-        return String.format("현재 집 온도: %.1f 도 / 습도: %.1f %", temperature, humidity);
+        return String.format("현재 집 온도: %.1f 도 / 습도: %.1f %%", temperature, humidity);
     }
 }
