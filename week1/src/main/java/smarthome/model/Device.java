@@ -4,6 +4,6 @@ package smarthome.model;
 // 일반 모든 기기
 
 public interface Device {
-    public abstract void turnOn();
-    public abstract void turnOff();
+    void turnOn();
+    void turnOff();
 }
