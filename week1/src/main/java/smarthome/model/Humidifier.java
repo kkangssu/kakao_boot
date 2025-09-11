@@ -73,6 +73,9 @@ public class Humidifier implements SmartDevice{
     public boolean isConnected() {
         return isConnected;
     }
+    public boolean isOn() {
+        return isOn;
+    }
     public void consumeWater() {
         if(isOn && waterLevel > 0) {
             waterLevel = waterLevel - 0.1*intensity;
