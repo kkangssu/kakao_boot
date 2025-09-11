@@ -59,6 +59,9 @@ public class Airconditioner implements SmartDevice{
     public boolean isConnected() {
         return isConnected;
     }
+    public boolean isOn() {
+        return isOn;
+    }
 
     // SmartDevice 상속
     @Override
