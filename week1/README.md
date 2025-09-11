@@ -1,7 +1,8 @@
 ## 집 환경 제어 및 모니터링 시뮬레이터
 
 ### 프로그램 클래스 설계도(다이어그램)
-![클래스다이어그램5.png](attachment:aedb70a2-07ae-4fee-bb27-57c832119f3f:클래스다이어그램5.png)
+<img width="500" height="717" alt="클래스다이어그램5" src="https://github.com/user-attachments/assets/f4ddb5df-94c0-4cc9-a188-de1c53097b92" />
+
 1. `Device 인터페이스` ← SmartDevice 인터페이스
     - device의 전원을 끄고 킬 수 있다 → turnOn(), turnOff()
 2. `SmartDevice 인터페이스` ← Airconditioner 클래스, Humidifier 클래스
@@ -24,5 +25,7 @@
     - 집의 온도와 습도
 
 ### 동작
-![스크린샷 2025-09-11 오후 8.48.23.png](../../../Desktop/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202025-09-11%20%EC%98%A4%ED%9B%84%208.48.23.png)
-![스크린샷 2025-09-11 오후 8.49.17.png](../../../Desktop/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202025-09-11%20%EC%98%A4%ED%9B%84%208.49.17.png)
+<img width="406" height="928" alt="스크린샷 2025-09-11 오후 8 48 23" src="https://github.com/user-attachments/assets/9745c6e0-1954-4fa0-90a8-9ae0a8cfd0da" />
+
+<img width="404" height="992" alt="스크린샷 2025-09-11 오후 8 49 17" src="https://github.com/user-attachments/assets/b15ef415-28ef-4839-9b56-72f21e5d22d2" />
+
