@@ -7,7 +7,7 @@ public class Humidifier implements SmartDevice{
     private int targetHumidity;
     private int intensity;
     private int timer;
-    private int waterLevel;
+    private double waterLevel;
 
     private static final int DEFAULT_HUMIDITY = 50;
     private static final int DEFAULT_INTENSITY = 2;
@@ -59,7 +59,7 @@ public class Humidifier implements SmartDevice{
         this.timer = time;
         return true;
     }
-    public int getWaterLevel() {
+    public double getWaterLevel() {
         return waterLevel;
     }
 
@@ -72,6 +72,15 @@ public class Humidifier implements SmartDevice{
     }
     public boolean isConnected() {
         return isConnected;
+    }
+    public void consumeWater() {
+        if(isOn && waterLevel > 0) {
+            waterLevel = waterLevel - 0.1*intensity;
+            if(waterLevel <= 0) {
+                waterLevel = 0;
+                turnOff();
+            }
+        }
     }
 
     // SmartDevice 상속
@@ -95,9 +104,9 @@ public class Humidifier implements SmartDevice{
             return "OFF";
         }
         if(timer == DEFAULT_TIME) {
-            return String.format("습도: %d % / 세기: %d / 남은 물 양: %d", targetHumidity, intensity, waterLevel);
+            return String.format("습도: %d % / 세기: %d / 남은 물 양: %.1f", targetHumidity, intensity, waterLevel);
         }
-        return String.format("온도: %d 도 / 바람세기: %d / 남은 물 양: %d / %d 분 뒤 종료",  targetHumidity, intensity, waterLevel, timer);
+        return String.format("습도: %d 도 / 세기: %d / 남은 물 양: %.1f / %d 분 뒤 종료",  targetHumidity, intensity, waterLevel, timer);
     }
 
     // Device 상속
